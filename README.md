@@ -2,33 +2,18 @@
 
 A minimal FastAPI starter project scaffolded in this workspace.
 
-## Setup
-
-Install dependencies:
-
+## Dev
 ```bash
-python3 -m pip install -r requirements.txt
+docker compose -f docker-compose.dev.yml build
+docker compose -f docker-compose.dev.yml up -d
 ```
 
-## Run
-
-Start the app with Uvicorn:
-
+## Test
 ```bash
-uvicorn app.main:app --reload
+docker compose -f docker-compose.test.yml up --build --abort-on-container-exit --exit-code-from fastapi-test
 ```
 
-Open `http://127.0.0.1:8000` in your browser.
-
-## Endpoints
-
-- `GET /` — returns `{ "message": "Hello FastAPI" }`
-- `GET /health` — returns `{ "status": "ok" }`
-
-## Tests
-
-Run the test suite with:
-
+## Prod
 ```bash
-pytest
+docker compose -f docker-compose.prod.yml up -d --build
 ```
