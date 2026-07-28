@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  fastapi-app:
+    build:
+      context: .
+      target: development
+    container_name: fastapi_dev
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/api
